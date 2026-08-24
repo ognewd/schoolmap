@@ -1,0 +1,10 @@
+{
+  "name": "school-commute-comparator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare public-transport commute times from an uploaded student address list to a current vs. candidate school address. Nothing is persisted server-side or committed to the repo.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

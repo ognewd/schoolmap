@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+.vercel/
+*.log
+.claude/
+
+# Student PII: the source address list is uploaded through the browser at runtime and is
+# never committed. Keep it, and any export of it, out of git.
+Adresseliste_HKGYM.xlsx
+*.students.json

@@ -1,0 +1,34 @@
+{
+  "status": "OK",
+  "routes": [
+    {
+      "legs": [
+        {
+          "duration": { "value": 2500, "text": "42 mins" },
+          "steps": [
+            {
+              "travel_mode": "WALKING",
+              "distance": { "value": 900, "text": "0.9 km" },
+              "duration": { "value": 700, "text": "12 mins" },
+              "start_location": { "lat": 55.6000, "lng": 12.4000 },
+              "end_location": { "lat": 55.6050, "lng": 12.4050 }
+            },
+            {
+              "travel_mode": "TRANSIT",
+              "distance": { "value": 6000, "text": "6.0 km" },
+              "duration": { "value": 1500, "text": "25 mins" },
+              "transit_details": { "line": { "short_name": "S-tog" } }
+            },
+            {
+              "travel_mode": "WALKING",
+              "distance": { "value": 300, "text": "0.3 km" },
+              "duration": { "value": 300, "text": "5 mins" },
+              "start_location": { "lat": 55.6800, "lng": 12.5750 },
+              "end_location": { "lat": 55.6810, "lng": 12.5760 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

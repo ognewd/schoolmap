@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skoleflytning – rejsetidssammenligning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Rejsetid til skolen: nuværende adresse vs. ny adresse</h1>
+    <p class="subtitle">
+      Alt sker i din browser: filen og adresserne uploades/indtastes hver gang og gemmes
+      ingen steder — hverken på serveren eller i dette site.
+    </p>
+  </header>
+
+  <section class="controls">
+    <div class="field">
+      <label for="student-file">Elevliste (.xlsx)</label>
+      <input id="student-file" type="file" accept=".xlsx" />
+      <p class="hint">
+        Forventer kolonnerne <strong>Adresse</strong>, <strong>Post nr.</strong>, <strong>By</strong>
+        fra række 3 og ned (samme format som "Adresseliste_HKGYM.xlsx").
+      </p>
+      <p id="file-status" class="hint"></p>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="current-address">Nuværende skoleadresse</label>
+        <input id="current-address" type="text" placeholder="f.eks. Jydeholmen 15, 2720 Vanløse" />
+      </div>
+      <div class="field">
+        <label for="new-address">Ny (mulig) skoleadresse</label>
+        <input id="new-address" type="text" placeholder="f.eks. Nørrebrogade 1, 2200 København N" />
+      </div>
+    </div>
+
+    <button id="calculate-btn" disabled>Beregn</button>
+
+    <p class="hint">
+      Beregner rejsetid med offentlig transport for hver elevadresse. Er en delstrækning til
+      fods over 400&nbsp;m (eller findes der slet ingen transportrute), regnes den strækning på
+      cykel i stedet.
+    </p>
+    <div id="progress" class="progress" hidden>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <span id="progress-label"></span>
+    </div>
+    <p id="error-banner" class="error-banner" hidden></p>
+  </section>
+
+  <section id="summary" class="summary" hidden></section>
+
+  <section class="table-wrap">
+    <div class="table-actions">
+      <button id="export-csv-btn" disabled>Eksportér CSV</button>
+    </div>
+    <table id="results-table">
+      <thead>
+        <tr>
+          <th data-sort="address">Adresse</th>
+          <th data-sort="city">By</th>
+          <th data-sort="currentSeconds">Nuværende adresse</th>
+          <th data-sort="newSeconds">Ny adresse</th>
+          <th data-sort="deltaSeconds">Ændring</th>
+        </tr>
+      </thead>
+      <tbody id="results-body"></tbody>
+    </table>
+  </section>
+
+  <script src="vendor/xlsx.core.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

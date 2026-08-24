@@ -1,0 +1,34 @@
+{
+  "status": "OK",
+  "routes": [
+    {
+      "legs": [
+        {
+          "duration": { "value": 1800, "text": "30 mins" },
+          "steps": [
+            {
+              "travel_mode": "WALKING",
+              "distance": { "value": 200, "text": "0.2 km" },
+              "duration": { "value": 180, "text": "3 mins" },
+              "start_location": { "lat": 55.6761, "lng": 12.5683 },
+              "end_location": { "lat": 55.6770, "lng": 12.5700 }
+            },
+            {
+              "travel_mode": "TRANSIT",
+              "distance": { "value": 5000, "text": "5.0 km" },
+              "duration": { "value": 1200, "text": "20 mins" },
+              "transit_details": { "line": { "short_name": "4A" } }
+            },
+            {
+              "travel_mode": "WALKING",
+              "distance": { "value": 250, "text": "0.25 km" },
+              "duration": { "value": 420, "text": "7 mins" },
+              "start_location": { "lat": 55.6800, "lng": 12.5750 },
+              "end_location": { "lat": 55.6810, "lng": 12.5760 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "OK",
+  "routes": [
+    {
+      "legs": [
+        {
+          "duration": { "value": 240, "text": "4 mins" }
+        }
+      ]
+    }
+  ]
+}
