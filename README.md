@@ -6,10 +6,9 @@ skal flytte.
 
 **Ingenting gemmes nogen steder.** Elevlisten uploades gennem browseren hver gang du bruger
 sitet, og både den nuværende og den nye adresse indtastes i felterne på siden. Der ligger ingen
-elevdata i dette repository, på GitHub Pages eller på proxy-serveren — kun de to serverless
-endpoints, som videresender adresser/koordinater til Googles API og sender svaret direkte
-tilbage uden at gemme det (Vercels egen infrastruktur kan dog kortvarigt logge requests, se
-"Om privatliv" nedenfor).
+elevdata i dette repository eller på serveren — kun to serverless endpoints, som videresender
+adresser/koordinater til Googles API og sender svaret direkte tilbage uden at gemme det
+(Vercels egen infrastruktur kan dog kortvarigt logge requests, se "Om privatliv" nedenfor).
 
 **400 m-reglen:** Hvis en gå-strækning i en transportrute er længere end 400 m (fx et langt
 stykke til nærmeste station), regnes den strækning på cykel i stedet. Hvis der slet ikke findes
@@ -17,12 +16,15 @@ nogen transportrute, regnes hele turen på cykel.
 
 ## Arkitektur
 
-- `docs/` — statisk frontend, hostes på **GitHub Pages** (ingen build-step). Elevlisten
-  (.xlsx) parses direkte i browseren med et vendoret SheetJS-build (`docs/vendor/`) — filen
-  forlader aldrig din maskine.
-- `api/` — to serverless-funktioner (`geocode`, `directions`), hostes på **Vercel**. De
-  gemmer den rigtige Google-nøgle server-side, så den aldrig ligger i klientkoden, og de
-  logger ikke selv noget.
+Ét Vercel-projekt, bygget direkte fra GitHub-repoet — samme domæne for både frontend og API,
+ingen build-step, automatisk redeploy ved hvert `git push` til `main`:
+
+- `docs/` — statisk frontend (sat som `outputDirectory` i `vercel.json`). Elevlisten (.xlsx)
+  parses direkte i browseren med et vendoret SheetJS-build (`docs/vendor/`) — filen forlader
+  aldrig din maskine.
+- `api/` — to serverless-funktioner (`geocode`, `directions`), kaldt af frontend'en som
+  relative `/api/...`-endpoints (samme origin, ingen CORS-komplikation). De gemmer den rigtige
+  Google-nøgle server-side, så den aldrig ligger i klientkoden, og de logger ikke selv noget.
 
 ## 1. Opret en Google Cloud API-nøgle
 
@@ -37,7 +39,7 @@ nogen transportrute, regnes hele turen på cykel.
 5. Klik ind på nøglen → **API restrictions** → vælg kun Geocoding API + Directions API. (Denne
    nøgle bruges kun server-side i `api/`, så en HTTP-referrer-begrænsning giver ikke mening her.)
 
-Gem nøglen — den skal bruges i trin 4 nedenfor, men skal **aldrig** committes til git.
+Gem nøglen — den skal bruges i trin 3 nedenfor, men skal **aldrig** committes til git.
 
 ## 2. Push til GitHub
 
@@ -55,35 +57,20 @@ git remote add origin https://github.com/<dit-brugernavn>/<repo-navn>.git
 git push -u origin main
 ```
 
-## 3. Slå GitHub Pages til
-
-Repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main`, folder:
-`/docs`. Siden bliver tilgængelig på `https://<dit-brugernavn>.github.io/<repo-navn>/`.
-
-## 4. Deploy proxy-funktionerne til Vercel
+## 3. Deploy til Vercel
 
 1. Gå til [vercel.com](https://vercel.com) → **Add New → Project** → importér det samme
-   GitHub-repo.
-2. Lad Root Directory være repo-roden (functions i `api/` bliver fundet automatisk).
-3. Under **Settings → Environment Variables**, tilføj:
+   GitHub-repo. Vercel finder selv `vercel.json` (statisk site fra `docs/` + functions fra
+   `api/`) — ingen framework/build-command at vælge.
+2. Under **Settings → Environment Variables**, tilføj:
    - `GOOGLE_MAPS_API_KEY` = din nøgle fra trin 1
-   - `ALLOWED_ORIGIN` = `https://<dit-brugernavn>.github.io` (begrænser CORS til dit
-     GitHub Pages-domæne; kan udelades i starten, men anbefales)
-4. Deploy. Noter den URL Vercel giver projektet, fx `https://school-map-abcd.vercel.app`.
-
-## 5. Kobl frontend til API'et
-
-Åbn `docs/app.js`, og ret konstanten øverst:
-
-```js
-const API_BASE_URL = 'https://school-map-abcd.vercel.app';
-```
-
-Commit og push — GitHub Pages opdaterer automatisk.
+   - `ALLOWED_ORIGIN` = din endelige Vercel-URL, fx `https://schoolmap.vercel.app` (begrænser
+     CORS; kan udelades i starten, men anbefales)
+3. Deploy. Fra nu af redeployer Vercel automatisk hver gang du `git push` til `main`.
 
 ## Brug
 
-1. Åbn GitHub Pages-URL'en.
+1. Åbn Vercel-URL'en (fx `https://schoolmap.vercel.app`).
 2. Upload elevlistens .xlsx-fil (kolonner **Adresse**, **Post nr.**, **By** fra række 3).
 3. Indtast den nuværende skoleadresse og kandidatadressen.
 4. Klik **Beregn**.

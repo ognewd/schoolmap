@@ -1,7 +1,9 @@
 import { getTripPlan } from './trip-logic.js';
 
-// Filled in after the first Vercel deploy (see README "Deploy" section).
-const API_BASE_URL = 'https://YOUR-VERCEL-PROJECT.vercel.app';
+// Frontend and API are deployed together as one Vercel project, so these are same-origin
+// relative paths — no base URL to configure.
+const GEOCODE_ENDPOINT = '/api/geocode';
+const DIRECTIONS_ENDPOINT = '/api/directions';
 
 const CONCURRENCY = 5;
 const MODE_LABELS = {
@@ -126,7 +128,7 @@ async function onCalculate() {
 }
 
 async function geocodeAddress(address) {
-  const url = `${API_BASE_URL}/api/geocode?address=${encodeURIComponent(address)}`;
+  const url = `${GEOCODE_ENDPOINT}?address=${encodeURIComponent(address)}`;
   const resp = await fetch(url);
   const data = await resp.json();
   if (data.status !== 'OK' || !data.results?.length) {
@@ -137,7 +139,7 @@ async function geocodeAddress(address) {
 
 async function fetchDirections(origin, destination, mode) {
   const url =
-    `${API_BASE_URL}/api/directions?originLat=${origin.lat}&originLng=${origin.lng}` +
+    `${DIRECTIONS_ENDPOINT}?originLat=${origin.lat}&originLng=${origin.lng}` +
     `&destLat=${destination.lat}&destLng=${destination.lng}&mode=${mode}`;
   const resp = await fetch(url);
   return resp.json();
